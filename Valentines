@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Darshil 💖 Valentine Letter</title>
+<style>
+body{
+  margin:0; height:100vh; display:flex; justify-content:center; align-items:center;
+  background:linear-gradient(135deg,#ff9ad5,#ffc1e8);
+  font-family:'Poppins',sans-serif; overflow:hidden;
+}
+
+/* Start Screen */
+.start{
+  position:fixed; inset:0; background:linear-gradient(135deg,#ff9ad5,#ffc1e8);
+  display:flex; justify-content:center; align-items:center; z-index:20;
+}
+.start button{
+  background:#ff4fa3; color:white; border:none; padding:18px 30px;
+  font-size:18px; border-radius:40px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.envelope{
+  width:380px; max-width:95%; background:#ffd6ec; border-radius:18px;
+  box-shadow:0 20px 40px rgba(255,105,180,.45);
+  padding-top:80px; position:relative; animation:open 1.8s ease forwards;
+}
+.flap{
+  position:absolute; top:0; left:0; width:100%; height:80px;
+  background:#ffb3dc; clip-path:polygon(0 0,100% 0,50% 100%);
+}
+@keyframes open{from{transform:translateY(40px) scale(.95)}to{transform:none}}
+
+.card{
+  background:#fff0f8; margin:0 18px 22px; padding:28px 22px 34px;
+  border-radius:22px; text-align:center;
+}
+
+.kuromi{
+  width:110px; margin-bottom:10px;
+}
+
+h1{color:#ff3f9f}
+p{color:#6b2c5e}
+
+.buttons{display:flex; justify-content:center; gap:14px}
+button{padding:12px 26px;border:none;border-radius:30px;font-size:16px}
+#yes{background:#ff4fa3;color:#fff}
+#no{background:#f4cce3;color:#4a0033;position:relative}
+
+.result{display:none;margin-top:18px;font-size:18px;color:#ff2f92}
+.from{margin-top:16px;font-weight:600;color:#c2186b}
+
+.hearts span{position:absolute;animation:float 6s linear infinite;font-size:22px}
+@keyframes float{0%{opacity:1}100%{transform:translateY(-800px);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div class="start" id="start">
+  <button onclick="startLove()">💌 Tap to Open Love Letter</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/6m0qzt.mp3" type="audio/mpeg">
+</audio>
+<audio id="laugh">
+  <source src="https://files.catbox.moe/1y9t8a.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts"></div>
+
+<div class="envelope">
+  <div class="flap"></div>
+  <div class="card">
+    <img class="kuromi" src="https://i.imgur.com/0y8Ftya.png" />
+    <h1>Hey Darshil 💕</h1>
+    <p>I'm Suhani and I have something important to ask you…<br><b>Will you be my Valentine?</b></p>
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+    <div class="result" id="result">Yayyy! You’re officially my Valentine 💞</div>
+    <div class="from">From Suhani 💗</div>
+  </div>
+</div>
+
+<script>
+const music=document.getElementById('music');
+const laugh=document.getElementById('laugh');
+const noBtn=document.getElementById('no');
+const yesBtn=document.getElementById('yes');
+const result=document.getElementById('result');
+const hearts=document.querySelector('.hearts');
+
+function startLove(){
+  document.getElementById('start').style.display='none';
+  music.play();
+}
+
+noBtn.addEventListener('mouseover',()=>{
+  laugh.currentTime=0; laugh.play();
+  noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+});
+
+yesBtn.addEventListener('click',()=>{
+  result.style.display='block';
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span'); s.innerHTML='💗';
+    s.style.left=Math.random()*100+'vw'; s.style.bottom='0';
+    hearts.appendChild(s); setTimeout(()=>s.remove(),6000);
+  }
+});
+</script>
+</body>
+</html>
